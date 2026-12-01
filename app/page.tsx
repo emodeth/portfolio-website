@@ -1,36 +1,20 @@
 import AboutMe from "@/components/AboutMe";
-
-export const revalidate = 60; // ISR: re-generate at most every 60 seconds
 import Footer from "@/components/Footer";
-import MaxWidthWrapper from "@/components/MaxWidthWrapper";
-import ProjectsComponent from "@/components/Projects";
+import Projects from "@/components/Projects";
+import SayHello from "@/components/SayHello";
 import WorkExperience from "@/components/WorkExperience";
-import { getAboutMe, getProjects, getWorkExperience } from "@/lib/queries";
 
-const Home = async () => {
-  const [aboutMe, projects, workExperience] = await Promise.all([
-    getAboutMe(),
-    getProjects(),
-    getWorkExperience(),
-  ]);
-
-  if (!aboutMe) return null;
-
+const Home = () => {
   return (
-    <>
-      <MaxWidthWrapper>
-        <div className="animate-slide-in">
-          <AboutMe data={aboutMe} />
-        </div>
-        <div className="animate-slide-in delay-75">
-          <WorkExperience workExperience={workExperience} />
-        </div>
-        <div className="animate-slide-in delay-100">
-          <ProjectsComponent projects={projects} />
-        </div>
-      </MaxWidthWrapper>
-      <Footer />
-    </>
+    <main className="mx-auto w-full max-w-[592px] px-6 pt-20 pb-16 text-[15px] leading-[1.6] sm:pt-28">
+      <AboutMe />
+      <div className="mt-16 space-y-16">
+        <WorkExperience />
+        <Projects />
+        <SayHello />
+      </div>
+      <Footer className="mt-24" />
+    </main>
   );
 };
 

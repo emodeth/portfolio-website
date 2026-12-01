@@ -1,81 +1,103 @@
-import {
-  IoIosDocument,
-  IoLogoGithub,
-  IoLogoLinkedin,
-  IoMdBusiness,
-  IoMdMail,
-} from "react-icons/io";
-import type { IconType } from "react-icons";
-import type { AboutMe } from "@/lib/queries";
+import { IoMdMail } from "react-icons/io";
+import { profile } from "@/lib/data";
 
+/**
+ * Inline link with a 14px logo tile in front of the label. The tile and the
+ * label never wrap apart; `after` (e.g. a period) sticks to the label too.
+ */
 const InlineLink = ({
   href,
-  icon: Icon,
+  mark,
   children,
+  after,
 }: {
   href: string;
-  icon: IconType;
+  mark: React.ReactNode;
   children: React.ReactNode;
+  after?: string;
 }) => {
-  const isExternal = href.startsWith("http") || href.endsWith(".pdf");
+  const isExternal = !href.startsWith("mailto:");
 
   return (
-    <a
-      className="inline-flex items-baseline gap-1 font-semibold text-foreground underline decoration-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      href={href}
-      {...(isExternal && { target: "_blank", rel: "noreferrer" })}
-    >
-      <Icon className="relative top-[2px] shrink-0" aria-hidden="true" />
-      {children}
-    </a>
+    <span className="ml-0.5 whitespace-nowrap">
+      <a
+        href={href}
+        {...(isExternal && { target: "_blank", rel: "noreferrer" })}
+        className="inline-link"
+      >
+        <span className="inline-link-body">
+          <span className="inline-link-mark" aria-hidden="true">
+            {mark}
+          </span>
+          {children}
+        </span>
+      </a>
+      {after}
+    </span>
   );
 };
 
-const AboutMe = ({ data }: { data: AboutMe }) => {
+/** 14px static icon; next/image adds nothing at this size. */
+const Img = ({ src }: { src: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={src} alt="" width={14} height={14} />
+);
+
+const AboutMe = () => {
   return (
-    <section className="flex max-w-full flex-col font-sans">
-      <header className="flex flex-col">
-        <h1 className="text-wrap-balance text-[16px] font-semibold leading-[22px] tracking-tight text-foreground">
-          {data.name}
-        </h1>
-        <p className="text-[16px] font-normal leading-[22px] text-muted-foreground">
-          {data.role}
-        </p>
+    <section>
+      <header>
+        <h1 className="font-medium text-foreground">{profile.name}</h1>
+        <p className="text-muted-foreground">{profile.role}</p>
       </header>
 
-      <div className="mt-5 space-y-4 text-pretty text-sm font-normal leading-6 text-muted-foreground">
-        <p>
-          Frontend-focused Software Engineer at{" "}
-          <InlineLink href="https://sevenapps.co" icon={IoMdBusiness}>
-            SevenApps
+      <div className="mt-8 space-y-3 text-pretty text-prose">
+        <p className="text-foreground">
+          I&apos;m a frontend-focused software engineer at{" "}
+          <InlineLink
+            href={profile.company.href}
+            mark={<Img src={profile.company.icon} />}
+          >
+            {profile.company.name}
           </InlineLink>
-          , based in Istanbul, Türkiye. I build end-to-end applications with
-          React, Next.js, and modern backend stacks, with a focus on clean
-          architecture and fast, polished user experiences.
+          , an app studio in Istanbul, where I build consumer apps.
         </p>
 
         <p>
-          Reach me via{" "}
-          <InlineLink href={`mailto:${data.email}`} icon={IoMdMail}>
-            email
-          </InlineLink>
-{" "}
-          or{" "}
+          Engineering is my strong side, but I&apos;m a little obsessed with the
+          small details: the interactions and polish that make something feel
+          good to use. I just like building nice things.
+        </p>
+
+        <p>
+          I live in Istanbul, and you can find me on{" "}
           <InlineLink
-            href="https://www.linkedin.com/in/emirhan-keskin-dev/"
-            icon={IoLogoLinkedin}
+            href={profile.linkedin}
+            mark={<Img src="/logos/linkedin.png" />}
           >
             LinkedIn
-          </InlineLink>
-          , see my code on{" "}
-          <InlineLink href={data.githubUrl} icon={IoLogoGithub}>
+          </InlineLink>{" "}
+          and{" "}
+          <InlineLink
+            href={profile.github}
+            mark={<Img src="/logos/github.png" />}
+          >
             GitHub
           </InlineLink>
-          , or view my{" "}
-          <InlineLink href={data.resumeUrl} icon={IoIosDocument}>
-            resume
-          </InlineLink>
-          .
+          , or send me an{" "}
+          <span className="ml-0.5 whitespace-nowrap">
+            <a href={`mailto:${profile.email}`} className="inline-link">
+              <span className="inline-link-body">
+                {/* Plain glyph, not a tile: there is no brand logo for email. */}
+                <IoMdMail
+                  aria-hidden="true"
+                  className="mr-[5px] inline-block size-3.5 align-[-2px]"
+                />
+                email
+              </span>
+            </a>
+            .
+          </span>
         </p>
       </div>
     </section>

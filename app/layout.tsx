@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Emirhan Keskin",
-  description: "Emirhan Keskin - Frontend Developer",
+  description: "Emirhan Keskin - Software Engineer",
 };
 
 export default function RootLayout({

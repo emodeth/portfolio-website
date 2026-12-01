@@ -1,28 +1,6 @@
-import { WorkExperienceEntry } from "@/lib/queries";
-import WorkItem from "./WorkItem";
+import { work } from "@/lib/data";
+import EntrySection from "./EntrySection";
 
-interface WorkExperienceProps {
-  workExperience: WorkExperienceEntry[];
-}
-
-const WorkExperience = ({ workExperience }: WorkExperienceProps) => {
-  return (
-    <section className="mt-16">
-      <h2 className="text-wrap-balance text-[16px] font-semibold leading-[22px] tracking-tight text-foreground">
-        Experience
-      </h2>
-
-      <div className="relative mt-1">
-        <div
-          className="absolute left-[2.5px] w-px bg-border"
-          style={{ top: "30px", bottom: "30px" }}
-        />
-        {workExperience.map((experience) => (
-          <WorkItem key={experience.id} experience={experience} />
-        ))}
-      </div>
-    </section>
-  );
-};
+const WorkExperience = () => <EntrySection label="Work" entries={work} />;
 
 export default WorkExperience;
