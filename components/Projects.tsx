@@ -1,24 +1,6 @@
-import { Project } from "@/lib/types";
-import ProjectItem from "./ProjectItem";
+import { projects } from "@/lib/data";
+import EntrySection from "./EntrySection";
 
-interface ProjectsProps {
-  projects: Project[];
-}
-
-const Projects = ({ projects }: ProjectsProps) => {
-  return (
-    <div className="mt-16">
-      <h2 className="text-wrap-balance text-[16px] font-semibold leading-[22px] tracking-tight text-foreground">
-        Projects
-      </h2>
-
-      <div className="group flex flex-col gap-7 mt-6">
-        {projects.map((project) => (
-          <ProjectItem key={project.id} project={project} />
-        ))}
-      </div>
-    </div>
-  );
-};
+const Projects = () => <EntrySection label="Projects" entries={projects} />;
 
 export default Projects;

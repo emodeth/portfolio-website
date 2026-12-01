@@ -213,7 +213,7 @@ const ProjectPage = async ({
           )}
         </article>
       </MaxWidthWrapper>
-      <Footer />
+      <Footer className="mx-auto max-w-[640px] px-6 pb-12" />
     </>
   );
 };
